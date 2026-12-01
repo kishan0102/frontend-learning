@@ -1,16 +1,29 @@
-// The react stores present value in active Tab - current State
-// Then when there is a click setActiveTab - setter function is executed as per click
-// This makes the react actually react and que an update of stored value
-// Then the value of activeTab is updated by react and rendered
+// React maintains activeTab state internally for the App component.
+//
+// During rendering, useState returns the current state value
+// and a setter function.
+//
+// When a user clicks a tab, TabNavigation calls onTabChange,
+// which references App's setActiveTab function.
+//
+// React queues the state update and schedules a new render.
+//
+// During the next render, App receives the updated activeTab value
+// and passes it to TabNavigation through props.
+interface TabNavigationProps {
+    activeTab: string;
+    onTabChange: (tabName: string) => void;
+}
 
-import { useState } from "react";
+// This is type script so we need to define the input type
+function TabNavigation({
+    activeTab,
+    onTabChange
+}: TabNavigationProps) {
 
-
-function TabNavigation() {
-    const [activeTab, setActiveTab] = useState("General Input");
 
     function handleTabClick(tabName: string) {
-        setActiveTab(tabName);
+        onTabChange(tabName);
     }
 
     return (

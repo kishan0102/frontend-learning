@@ -1,13 +1,22 @@
 import './App.css'
+import { useState } from 'react'
 import Header from "./components/layout/Header"
 import TabNavigation from "./components/layout/TabNavigation"
 import { Footer } from "./components/layout/Footer"
+import TabContent from './components/layout/TabContent'
 
 function App() {
+  const [activeTab, setActiveTab] = useState("General Input");
   return (
     <div>
         <Header />
-        <TabNavigation />
+        <TabNavigation
+          activeTab = {activeTab}
+          onTabChange = {setActiveTab}
+        />
+        <TabContent
+          activeTab = {activeTab}
+        />
         <Footer />
     </div>
   );
