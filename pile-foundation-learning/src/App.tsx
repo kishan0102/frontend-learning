@@ -7,17 +7,20 @@ import TabContent from './components/layout/TabContent'
 
 function App() {
   const [activeTab, setActiveTab] = useState("General Input");
+  const [projectName, setProjectName] = useState("");
   return (
     <div>
-        <Header />
-        <TabNavigation
-          activeTab = {activeTab}
-          onTabChange = {setActiveTab}
-        />
-        <TabContent
-          activeTab = {activeTab}
-        />
-        <Footer />
+    <Header />
+    < TabNavigation
+          activeTab = { activeTab }
+  onTabChange = { setActiveTab }
+    />
+    <TabContent
+          activeTab = { activeTab }
+  projectName = { projectName }
+  onProjectNameChange = { setProjectName }
+    />
+    <Footer />
     </div>
   );
 }

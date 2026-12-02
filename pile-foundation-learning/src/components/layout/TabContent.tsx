@@ -6,10 +6,25 @@ import LoadCombination from "../pages/LoadCombination";
 import StoredData from "../pages/StoredData";
 import ForceExtraction from "../pages/ForceExtraction";
 
-function TabContent({ activeTab }: { activeTab: string }) {
+interface TabContentProp {
+    activeTab: string,
+    projectName: string,
+    onProjectNameChange: (projectName: string) => void
+}
+
+function TabContent({
+    activeTab,
+    projectName,
+    onProjectNameChange
+}: TabContentProp) {
 
     if (activeTab === "General Input") {
-        return <GeneralInput />;
+        return (
+            <GeneralInput
+                projectName={projectName}
+                onProjectNameChange={onProjectNameChange}
+            />
+        );
     }
 
     if (activeTab === "GeoTech Input") {
