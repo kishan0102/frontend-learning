@@ -7,22 +7,27 @@ import StoredData from "../pages/StoredData";
 import ForceExtraction from "../pages/ForceExtraction";
 
 interface TabContentProp {
-    activeTab: string,
-    projectName: string,
-    onProjectNameChange: (projectName: string) => void
+    activeTab: string;
+    projectName: string;
+    onProjectNameChange: (projectName: string) => void;
+    lengthUnit: string;
+    onLengthUnitChange: (lengthUnit: string) => void;
 }
 
 function TabContent({
     activeTab,
     projectName,
-    onProjectNameChange
+    onProjectNameChange,
+    lengthUnit,
+    onLengthUnitChange,
 }: TabContentProp) {
-
     if (activeTab === "General Input") {
         return (
             <GeneralInput
                 projectName={projectName}
                 onProjectNameChange={onProjectNameChange}
+                lengthUnit={lengthUnit}
+                onLengthUnitChange={onLengthUnitChange}
             />
         );
     }

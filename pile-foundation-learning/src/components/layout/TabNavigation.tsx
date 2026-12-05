@@ -16,12 +16,7 @@ interface TabNavigationProps {
 }
 
 // This is type script so we need to define the input type
-function TabNavigation({
-    activeTab,
-    onTabChange
-}: TabNavigationProps) {
-
-
+function TabNavigation({ activeTab, onTabChange }: TabNavigationProps) {
     function handleTabClick(tabName: string) {
         onTabChange(tabName);
     }
@@ -31,43 +26,50 @@ function TabNavigation({
             <nav>
                 <button
                     className={activeTab === "General Input" ? "active" : ""}
-                    onClick={() => handleTabClick("General Input")}>
+                    onClick={() => handleTabClick("General Input")}
+                >
                     General Input
                 </button>
 
                 <button
                     className={activeTab === "GeoTech Input" ? "active" : ""}
-                    onClick={() => handleTabClick("GeoTech Input")}>
+                    onClick={() => handleTabClick("GeoTech Input")}
+                >
                     GeoTech Input
                 </button>
 
                 <button
                     className={activeTab === "Geometric Input" ? "active" : ""}
-                    onClick={() => handleTabClick("Geometric Input")}>
+                    onClick={() => handleTabClick("Geometric Input")}
+                >
                     Geometric Input
                 </button>
 
                 <button
                     className={activeTab === "Loading Input" ? "active" : ""}
-                    onClick={() => handleTabClick("Loading Input")}>
+                    onClick={() => handleTabClick("Loading Input")}
+                >
                     Loading Input
                 </button>
 
                 <button
                     className={activeTab === "Load Combination" ? "active" : ""}
-                    onClick={() => handleTabClick("Load Combination")}>
+                    onClick={() => handleTabClick("Load Combination")}
+                >
                     Load Combination
                 </button>
 
                 <button
                     className={activeTab === "Force Extraction" ? "active" : ""}
-                    onClick={() => handleTabClick("Force Extraction")}>
+                    onClick={() => handleTabClick("Force Extraction")}
+                >
                     Force Extraction
                 </button>
 
                 <button
                     className={activeTab === "Stored Data" ? "active" : ""}
-                    onClick={() => handleTabClick("Stored Data")}>
+                    onClick={() => handleTabClick("Stored Data")}
+                >
                     Stored Data
                 </button>
             </nav>
