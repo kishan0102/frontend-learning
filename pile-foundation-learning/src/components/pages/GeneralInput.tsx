@@ -27,8 +27,8 @@ function GeneralInput({
                 onChange={(event) => onLengthUnitChange(event.target.value)}
             >
                 <option value="mm">Millimeters (mm)</option>
-                <option value="m">Meters (mm)</option>
-                <option value="cm">Centimeters (mm)</option>
+                <option value="m">Meters (m)</option>
+                <option value="cm">Centimeters (cm)</option>
             </select>
             <p> Project Name: {projectName} </p>
         </section>
