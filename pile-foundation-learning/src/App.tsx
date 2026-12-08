@@ -6,25 +6,24 @@ import { Footer } from "./components/layout/Footer";
 import TabContent from "./components/layout/TabContent";
 
 function App() {
+    interface GeneralInputData {
+        projectName: string;
+        lengthUnit: string;
+    }
+
     const [activeTab, setActiveTab] = useState("General Input");
-    // const [projectName, setProjectName] = useState("");
-    // const [lengthUnit, setLengthUnit] = useState("mm");
-    const [generalInput, setGeneralInput] = useState({
+    const [generalInput, setGeneralInput] = useState<GeneralInputData>({
         projectName: "",
         lengthUnit: "mm",
     });
 
-    function handleProjectNameChange(projectName: string) {
+    function handleGeneralInputChange<K extends keyof GeneralInputData>(
+        propertyName: K,
+        value: GeneralInputData[K],
+    ) {
         setGeneralInput((previous) => ({
             ...previous,
-            projectName: projectName,
-        }));
-    }
-
-    function handlelengthUnitChange(lengthUnit: string) {
-        setGeneralInput((previous) => ({
-            ...previous,
-            lengthUnit: lengthUnit,
+            [propertyName]: value,
         }));
     }
 
@@ -35,9 +34,13 @@ function App() {
             <TabContent
                 activeTab={activeTab}
                 projectName={generalInput.projectName}
-                onProjectNameChange={handleProjectNameChange}
+                onProjectNameChange={(value) =>
+                    handleGeneralInputChange("projectName", value)
+                }
                 lengthUnit={generalInput.lengthUnit}
-                onLengthUnitChange={handlelengthUnitChange}
+                onLengthUnitChange={(value) =>
+                    handleGeneralInputChange("lengthUnit", value)
+                }
             />
             <Footer />
         </div>
