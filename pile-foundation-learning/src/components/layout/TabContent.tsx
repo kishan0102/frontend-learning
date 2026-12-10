@@ -1,3 +1,4 @@
+// Compoenents
 import GeneralInput from "../pages/GeneralInput";
 import GeoTechInput from "../pages/GeoTechInput";
 import GeometricInput from "../pages/GeometricInput";
@@ -6,28 +7,28 @@ import LoadCombination from "../pages/LoadCombination";
 import StoredData from "../pages/StoredData";
 import ForceExtraction from "../pages/ForceExtraction";
 
+// Types
+import type {
+    GeneralInputData,
+    GeneralInputChangeHandler,
+} from "../types/generalInput";
+
 interface TabContentProp {
     activeTab: string;
-    projectName: string;
-    onProjectNameChange: (projectName: string) => void;
-    lengthUnit: string;
-    onLengthUnitChange: (lengthUnit: string) => void;
+    generalInput: GeneralInputData;
+    onGeneralInputChange: GeneralInputChangeHandler;
 }
 
 function TabContent({
     activeTab,
-    projectName,
-    onProjectNameChange,
-    lengthUnit,
-    onLengthUnitChange,
+    generalInput,
+    onGeneralInputChange,
 }: TabContentProp) {
     if (activeTab === "General Input") {
         return (
             <GeneralInput
-                projectName={projectName}
-                onProjectNameChange={onProjectNameChange}
-                lengthUnit={lengthUnit}
-                onLengthUnitChange={onLengthUnitChange}
+                data={generalInput}
+                onFieldChange={onGeneralInputChange}
             />
         );
     }

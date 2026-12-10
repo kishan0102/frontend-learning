@@ -5,16 +5,25 @@ import TabNavigation from "./components/layout/TabNavigation";
 import { Footer } from "./components/layout/Footer";
 import TabContent from "./components/layout/TabContent";
 
-function App() {
-    interface GeneralInputData {
-        projectName: string;
-        lengthUnit: string;
-    }
+import type { GeneralInputData } from "./components/types/generalInput";
 
+function App() {
     const [activeTab, setActiveTab] = useState("General Input");
     const [generalInput, setGeneralInput] = useState<GeneralInputData>({
         projectName: "",
-        lengthUnit: "mm",
+
+        baseUrl: "",
+        mapiKey: "",
+
+        filePath: "",
+        fileName: "",
+        iteration: 1,
+
+        forceUnit: "kN",
+        distanceUnit: "mm",
+        designCode: "IRC(RC)",
+
+        numberOfPiers: 1,
     });
 
     function handleGeneralInputChange<K extends keyof GeneralInputData>(
@@ -33,14 +42,8 @@ function App() {
             <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
             <TabContent
                 activeTab={activeTab}
-                projectName={generalInput.projectName}
-                onProjectNameChange={(value) =>
-                    handleGeneralInputChange("projectName", value)
-                }
-                lengthUnit={generalInput.lengthUnit}
-                onLengthUnitChange={(value) =>
-                    handleGeneralInputChange("lengthUnit", value)
-                }
+                generalInput={generalInput}
+                onGeneralInputChange={handleGeneralInputChange}
             />
             <Footer />
         </div>
