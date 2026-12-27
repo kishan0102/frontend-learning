@@ -1,7 +1,7 @@
 function Header() {
     return (
         <header>
-            <h1>VIADUCT MODLER</h1>
+            <h1>VIADUCT MODLLER</h1>
             <Subtitle />
         </header>
     );

@@ -36,3 +36,170 @@ button {
     min-height: 100vh;
     width: 100%;
 }
+
+/* Application Header */
+
+header {
+    background: #173453;
+    color: white;
+    padding: 24px 36px;
+}
+
+header h1 {
+    color: white;
+    font-size: 28px;
+    margin: 0;
+}
+
+header p {
+    color: #c7d8e9;
+    margin-top: 8px;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: white;
+    padding: 14px 24px;
+    border-bottom: 1px solid #dce4ed;
+}
+
+nav button {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 16px;
+    background: transparent;
+    color: #52657d;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background: #eef4fa;
+}
+
+nav button.active {
+    background: #1e5a91;
+    color: white;
+}
+
+/* Page Layout */
+
+.page-content {
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 0 28px;
+}
+
+.page-heading {
+    margin-bottom: 24px;
+}
+
+.page-heading h2 {
+    color: #183553;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #718096;
+}
+
+/* Form Cards */
+
+.form-card {
+    background: white;
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(20, 45, 75, 0.04);
+}
+
+.form-card-header {
+    padding: 18px 24px;
+    background: #fafbfd;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.form-card-header h3 {
+    margin: 0 0 6px;
+    color: #1e4267;
+}
+
+.form-card-header p {
+    color: #7b8a9b;
+    font-size: 13px;
+}
+
+/* Form Layout */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 30px;
+    padding: 25px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-field label {
+    color: #42566d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cad5e2;
+    border-radius: 6px;
+    background: white;
+    color: #243247;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    outline: none;
+    border-color: #2877bc;
+    box-shadow: 0 0 0 3px rgba(40, 119, 188, 0.12);
+}
+
+/* Footer */
+
+footer {
+    padding: 20px;
+    background: #e9eef4;
+    text-align: center;
+    color: #718096;
+    font-size: 12px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-content {
+        padding: 0 15px;
+    }
+}
+
+.form-field input[aria-invalid="true"] {
+    border-color: #dc3545;
+}
+
+.input-error {
+    margin: 0;
+    color: #dc3545;
+    font-size: 12px;
+}

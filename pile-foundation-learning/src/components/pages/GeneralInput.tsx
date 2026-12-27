@@ -1,7 +1,10 @@
+import { useState } from "react";
 import type {
     GeneralInputData,
     GeneralInputChangeHandler,
 } from "../types/generalInput";
+
+import { validatePierCount } from "../../utils/validation";
 
 interface GeneralInputProps {
     data: GeneralInputData;
@@ -9,6 +12,12 @@ interface GeneralInputProps {
 }
 
 function GeneralInput({ data, onFieldChange }: GeneralInputProps) {
+    const [pierCountText, setPierCountText] = useState(
+        String(data.numberOfPiers),
+    );
+
+    const pierCountError = validatePierCount(pierCountText);
+
     return (
         <main className="page-content">
             <div className="page-heading">
@@ -204,14 +213,25 @@ function GeneralInput({ data, onFieldChange }: GeneralInputProps) {
                             type="number"
                             min="1"
                             step="1"
-                            value={data.numberOfPiers}
-                            onChange={(event) =>
-                                onFieldChange(
-                                    "numberOfPiers",
-                                    Number(event.target.value),
-                                )
-                            }
+                            value={pierCountText}
+                            aria-invalid={pierCountError !== ""}
+                            onChange={(event) => {
+                                const value = event.target.value;
+
+                                setPierCountText(value);
+
+                                if (validatePierCount(value) === "") {
+                                    onFieldChange(
+                                        "numberOfPiers",
+                                        Number(event.target.value),
+                                    );
+                                }
+                            }}
                         />
+
+                        {pierCountError && (
+                            <p className="input-error">{pierCountError}</p>
+                        )}
                     </div>
                 </div>
             </section>

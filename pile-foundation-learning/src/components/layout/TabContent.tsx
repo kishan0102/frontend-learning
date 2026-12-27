@@ -13,6 +13,7 @@ import type {
     GeneralInputChangeHandler,
 } from "../types/generalInput";
 
+// Props
 interface TabContentProp {
     activeTab: string;
     generalInput: GeneralInputData;
