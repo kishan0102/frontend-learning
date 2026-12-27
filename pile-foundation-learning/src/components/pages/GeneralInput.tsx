@@ -1,24 +1,33 @@
 import type {
     GeneralInputData,
     GeneralInputChangeHandler,
+    GeneralInputEditableData,
+    GeneralInputEditableChangeHandler,
 } from "../types/generalInput";
 
-import { validatePierCount } from "../../utils/validation";
+import TextField from "../ui/TextField";
+
+import { validateGeneralInput } from "../../utils/validation";
 
 interface GeneralInputProps {
     data: GeneralInputData;
     onFieldChange: GeneralInputChangeHandler;
-    pierCountText: string;
-    onPierCountChange: (value: string) => void;
+
+    editableGeneralInput: GeneralInputEditableData;
+    onEditableGeneralInputChange: GeneralInputEditableChangeHandler;
 }
 
 function GeneralInput({
     data,
     onFieldChange,
-    pierCountText,
-    onPierCountChange,
+    editableGeneralInput,
+    onEditableGeneralInputChange,
 }: GeneralInputProps) {
-    const pierCountError = validatePierCount(pierCountText);
+    const errors = validateGeneralInput(data, editableGeneralInput);
+
+    const isGeneralInputValid = Object.values(errors).every(
+        (error) => error === "",
+    );
 
     return (
         <main className="page-content">
@@ -40,33 +49,25 @@ function GeneralInput({
                 </div>
 
                 <div className="form-grid">
-                    <div className="form-field">
-                        <label htmlFor="project-name">Project Name</label>
+                    <TextField
+                        id="project-name"
+                        label="Project Name"
+                        value={data.projectName}
+                        placeholder="Enter project name"
+                        error={errors.projectName}
+                        onChange={(value) =>
+                            onFieldChange("projectName", value)
+                        }
+                    />
 
-                        <input
-                            id="project-name"
-                            type="text"
-                            value={data.projectName}
-                            onChange={(event) =>
-                                onFieldChange("projectName", event.target.value)
-                            }
-                            placeholder="Enter project name"
-                        />
-                    </div>
-
-                    <div className="form-field">
-                        <label htmlFor="file-name">Model File Name</label>
-
-                        <input
-                            id="file-name"
-                            type="text"
-                            value={data.fileName}
-                            onChange={(event) =>
-                                onFieldChange("fileName", event.target.value)
-                            }
-                            placeholder="Enter model file name"
-                        />
-                    </div>
+                    <TextField
+                        id="file-name"
+                        label="Model File Name"
+                        value={data.fileName}
+                        placeholder="Enter model file name"
+                        error={errors.fileName}
+                        onChange={(value) => onFieldChange("fileName", value)}
+                    />
 
                     <div className="form-field">
                         <label htmlFor="file-path">File Path</label>
@@ -90,14 +91,23 @@ function GeneralInput({
                             type="number"
                             min="1"
                             step="1"
-                            value={data.iteration}
+                            value={editableGeneralInput.iteration}
+                            aria-invalid={errors.iteration !== ""}
+                            aria-describedby={
+                                errors.iteration ? "iteration-error" : undefined
+                            }
                             onChange={(event) =>
-                                onFieldChange(
+                                onEditableGeneralInputChange(
                                     "iteration",
-                                    Number(event.target.value),
+                                    event.target.value,
                                 )
                             }
                         />
+                        {errors.iteration && (
+                            <p id="iteration-error" className="input-error">
+                                {errors.iteration}
+                            </p>
+                        )}
                     </div>
                 </div>
             </section>
@@ -215,24 +225,34 @@ function GeneralInput({
                             type="number"
                             min="1"
                             step="1"
-                            value={pierCountText}
-                            aria-invalid={pierCountError !== ""}
+                            value={editableGeneralInput.numberOfPiers}
+                            aria-invalid={errors.numberOfPiers !== ""}
                             aria-describedby={
-                                pierCountError ? "pier-count-error" : undefined
+                                errors.numberOfPiers
+                                    ? "pier-count-error"
+                                    : undefined
                             }
                             onChange={(event) => {
-                                onPierCountChange(event.target.value);
+                                onEditableGeneralInputChange(
+                                    "numberOfPiers",
+                                    event.target.value,
+                                );
                             }}
                         />
 
-                        {pierCountError && (
+                        {errors.numberOfPiers && (
                             <p id="pier-count-error" className="input-error">
-                                {pierCountError}
+                                {errors.numberOfPiers}
                             </p>
                         )}
                     </div>
                 </div>
             </section>
+            <div className="form-status">
+                {isGeneralInputValid
+                    ? "General Input: All checked fields are valid"
+                    : "General Input: Please correct the highlighted fields"}
+            </div>
         </main>
     );
 }

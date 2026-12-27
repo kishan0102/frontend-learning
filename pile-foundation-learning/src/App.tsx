@@ -1,3 +1,4 @@
+// components
 import "./App.css";
 import { useState } from "react";
 import Header from "./components/layout/Header";
@@ -5,29 +6,40 @@ import TabNavigation from "./components/layout/TabNavigation";
 import { Footer } from "./components/layout/Footer";
 import TabContent from "./components/layout/TabContent";
 
-import type { GeneralInputData } from "./components/types/generalInput";
-import { validatePierCount } from "./utils/validation";
+// types
+import type {
+    GeneralInputData,
+    GeneralInputEditableData,
+} from "./components/types/generalInput";
+import { validatePositiveInteger } from "./utils/validation";
+
+const initialGeneralInput: GeneralInputData = {
+    projectName: "",
+
+    baseUrl: "",
+    mapiKey: "",
+
+    filePath: "",
+    fileName: "",
+    iteration: 1,
+
+    forceUnit: "kN",
+    distanceUnit: "mm",
+    designCode: "IRC(RC)",
+
+    numberOfPiers: 1,
+};
 
 function App() {
     const [activeTab, setActiveTab] = useState("General Input");
-    const [generalInput, setGeneralInput] = useState<GeneralInputData>({
-        projectName: "",
+    const [generalInput, setGeneralInput] =
+        useState<GeneralInputData>(initialGeneralInput);
 
-        baseUrl: "",
-        mapiKey: "",
-
-        filePath: "",
-        fileName: "",
-        iteration: 1,
-
-        forceUnit: "kN",
-        distanceUnit: "mm",
-        designCode: "IRC(RC)",
-
-        numberOfPiers: 1,
-    });
-
-    const [pierCountText, setPierCountText] = useState("1");
+    const [editableGeneralInput, setEditableGeneralInput] =
+        useState<GeneralInputEditableData>({
+            numberOfPiers: String(initialGeneralInput.numberOfPiers),
+            iteration: String(initialGeneralInput.iteration),
+        });
 
     function handleGeneralInputChange<K extends keyof GeneralInputData>(
         propertyName: K,
@@ -39,13 +51,18 @@ function App() {
         }));
     }
 
-    function handlePierCountChange(value: string) {
-        setPierCountText(value);
+    function handleEditableGeneralInputChange<
+        K extends keyof GeneralInputEditableData,
+    >(propertyName: K, value: GeneralInputEditableData[K]) {
+        setEditableGeneralInput((previous) => ({
+            ...previous,
+            [propertyName]: value,
+        }));
 
-        const error = validatePierCount(value);
+        const error = validatePositiveInteger(value, propertyName);
 
         if (error === "") {
-            handleGeneralInputChange("numberOfPiers", Number(value));
+            handleGeneralInputChange(propertyName, Number(value));
         }
     }
 
@@ -57,8 +74,8 @@ function App() {
                 activeTab={activeTab}
                 generalInput={generalInput}
                 onGeneralInputChange={handleGeneralInputChange}
-                pierCountText={pierCountText}
-                onPierCountChange={handlePierCountChange}
+                editableGeneralInput={editableGeneralInput}
+                onEditableGeneralInputChange={handleEditableGeneralInputChange}
             />
             <Footer />
         </div>

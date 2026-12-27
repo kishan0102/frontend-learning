@@ -1,17 +1,58 @@
-export function validatePierCount(value: string): string {
+import type {
+    GeneralInputData,
+    GeneralInputEditableData,
+    GeneralInputValidationErrors,
+} from "../components/types/generalInput";
+
+export function validatePositiveInteger(
+    value: string,
+    fieldName: string,
+): string {
     if (value.trim() === "") {
-        return "Number of piers is required";
+        return `${fieldName} is required`;
     }
 
     const number = Number(value);
 
     if (!Number.isInteger(number)) {
-        return "Number of piers must be an integer";
+        return `${fieldName} must be an integer`;
     }
 
     if (number < 1) {
-        return "Number of piers must be greater than zero";
+        return `${fieldName} must be greater than zero`;
     }
 
     return "";
+}
+
+export function validateGeneralInput(
+    acceptedData: GeneralInputData,
+    editableData: GeneralInputEditableData,
+): GeneralInputValidationErrors {
+    const errors: GeneralInputValidationErrors = {
+        projectName: "",
+        fileName: "",
+        numberOfPiers: "",
+        iteration: "",
+    };
+
+    if (acceptedData.projectName.trim() === "") {
+        errors.projectName = "Project Name is required";
+    }
+
+    if (acceptedData.fileName.trim() === "") {
+        errors.fileName = "Model File Name is required";
+    }
+
+    errors.numberOfPiers = validatePositiveInteger(
+        editableData.numberOfPiers,
+        "Number of Piers",
+    );
+
+    errors.iteration = validatePositiveInteger(
+        editableData.iteration,
+        "Iteration",
+    );
+
+    return errors;
 }

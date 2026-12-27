@@ -11,31 +11,35 @@ import ForceExtraction from "../pages/ForceExtraction";
 import type {
     GeneralInputData,
     GeneralInputChangeHandler,
+    GeneralInputEditableData,
+    GeneralInputEditableChangeHandler,
 } from "../types/generalInput";
 
 // Props
 interface TabContentProp {
     activeTab: string;
+
     generalInput: GeneralInputData;
     onGeneralInputChange: GeneralInputChangeHandler;
-    pierCountText: string;
-    onPierCountChange: (value: string) => void;
+
+    editableGeneralInput: GeneralInputEditableData;
+    onEditableGeneralInputChange: GeneralInputEditableChangeHandler;
 }
 
 function TabContent({
     activeTab,
     generalInput,
     onGeneralInputChange,
-    pierCountText,
-    onPierCountChange,
+    editableGeneralInput,
+    onEditableGeneralInputChange,
 }: TabContentProp) {
     if (activeTab === "General Input") {
         return (
             <GeneralInput
                 data={generalInput}
                 onFieldChange={onGeneralInputChange}
-                pierCountText={pierCountText}
-                onPierCountChange={onPierCountChange}
+                editableGeneralInput={editableGeneralInput}
+                onEditableGeneralInputChange={onEditableGeneralInputChange}
             />
         );
     }

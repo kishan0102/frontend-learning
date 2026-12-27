@@ -203,3 +203,53 @@ footer {
     color: #dc3545;
     font-size: 12px;
 }
+
+.form-status {
+    margin: 20px 0;
+    padding: 14px 18px;
+    border-radius: 6px;
+    background-color: #eaf2fa;
+    color: #1e4267;
+    font-size: 14px;
+    font-weight: 600;
+}
+/* ========================================
+   REUSABLE FORM FIELD ENHANCEMENTS
+======================================== */
+
+.form-field input,
+.form-field select {
+    min-height: 42px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.form-field input:hover,
+.form-field select:hover {
+    border-color: #8ea8c2;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible {
+    outline: none;
+    border-color: #2877bc;
+    box-shadow: 0 0 0 3px rgba(40, 119, 188, 0.12);
+}
+
+.form-field input[aria-invalid="true"] {
+    border-color: #d64545;
+    background-color: #fffafa;
+}
+
+.form-field input[aria-invalid="true"]:focus-visible {
+    box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.12);
+}
+
+.input-error {
+    margin: 0;
+    color: #c53030;
+    font-size: 12px;
+    line-height: 1.5;
+}
