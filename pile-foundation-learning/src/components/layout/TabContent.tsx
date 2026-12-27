@@ -18,18 +18,24 @@ interface TabContentProp {
     activeTab: string;
     generalInput: GeneralInputData;
     onGeneralInputChange: GeneralInputChangeHandler;
+    pierCountText: string;
+    onPierCountChange: (value: string) => void;
 }
 
 function TabContent({
     activeTab,
     generalInput,
     onGeneralInputChange,
+    pierCountText,
+    onPierCountChange,
 }: TabContentProp) {
     if (activeTab === "General Input") {
         return (
             <GeneralInput
                 data={generalInput}
                 onFieldChange={onGeneralInputChange}
+                pierCountText={pierCountText}
+                onPierCountChange={onPierCountChange}
             />
         );
     }

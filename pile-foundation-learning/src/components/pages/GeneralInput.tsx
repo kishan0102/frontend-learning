@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type {
     GeneralInputData,
     GeneralInputChangeHandler,
@@ -9,13 +8,16 @@ import { validatePierCount } from "../../utils/validation";
 interface GeneralInputProps {
     data: GeneralInputData;
     onFieldChange: GeneralInputChangeHandler;
+    pierCountText: string;
+    onPierCountChange: (value: string) => void;
 }
 
-function GeneralInput({ data, onFieldChange }: GeneralInputProps) {
-    const [pierCountText, setPierCountText] = useState(
-        String(data.numberOfPiers),
-    );
-
+function GeneralInput({
+    data,
+    onFieldChange,
+    pierCountText,
+    onPierCountChange,
+}: GeneralInputProps) {
     const pierCountError = validatePierCount(pierCountText);
 
     return (
@@ -215,22 +217,18 @@ function GeneralInput({ data, onFieldChange }: GeneralInputProps) {
                             step="1"
                             value={pierCountText}
                             aria-invalid={pierCountError !== ""}
+                            aria-describedby={
+                                pierCountError ? "pier-count-error" : undefined
+                            }
                             onChange={(event) => {
-                                const value = event.target.value;
-
-                                setPierCountText(value);
-
-                                if (validatePierCount(value) === "") {
-                                    onFieldChange(
-                                        "numberOfPiers",
-                                        Number(event.target.value),
-                                    );
-                                }
+                                onPierCountChange(event.target.value);
                             }}
                         />
 
                         {pierCountError && (
-                            <p className="input-error">{pierCountError}</p>
+                            <p id="pier-count-error" className="input-error">
+                                {pierCountError}
+                            </p>
                         )}
                     </div>
                 </div>

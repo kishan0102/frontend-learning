@@ -10,7 +10,7 @@ export function validatePierCount(value: string): string {
     }
 
     if (number < 1) {
-        return "Number of piers must be greater then zero";
+        return "Number of piers must be greater than zero";
     }
 
     return "";

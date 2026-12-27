@@ -6,6 +6,7 @@ import { Footer } from "./components/layout/Footer";
 import TabContent from "./components/layout/TabContent";
 
 import type { GeneralInputData } from "./components/types/generalInput";
+import { validatePierCount } from "./utils/validation";
 
 function App() {
     const [activeTab, setActiveTab] = useState("General Input");
@@ -26,6 +27,8 @@ function App() {
         numberOfPiers: 1,
     });
 
+    const [pierCountText, setPierCountText] = useState("1");
+
     function handleGeneralInputChange<K extends keyof GeneralInputData>(
         propertyName: K,
         value: GeneralInputData[K],
@@ -36,6 +39,16 @@ function App() {
         }));
     }
 
+    function handlePierCountChange(value: string) {
+        setPierCountText(value);
+
+        const error = validatePierCount(value);
+
+        if (error === "") {
+            handleGeneralInputChange("numberOfPiers", Number(value));
+        }
+    }
+
     return (
         <div>
             <Header />
@@ -44,6 +57,8 @@ function App() {
                 activeTab={activeTab}
                 generalInput={generalInput}
                 onGeneralInputChange={handleGeneralInputChange}
+                pierCountText={pierCountText}
+                onPierCountChange={handlePierCountChange}
             />
             <Footer />
         </div>
