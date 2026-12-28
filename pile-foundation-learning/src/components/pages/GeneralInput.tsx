@@ -6,6 +6,8 @@ import type {
 } from "../types/generalInput";
 
 import TextField from "../ui/TextField";
+import NumberField from "../ui/NumberField";
+import SelectField from "../ui/SelectField";
 
 import { validateGeneralInput } from "../../utils/validation";
 
@@ -69,46 +71,25 @@ function GeneralInput({
                         onChange={(value) => onFieldChange("fileName", value)}
                     />
 
-                    <div className="form-field">
-                        <label htmlFor="file-path">File Path</label>
+                    <TextField
+                        id="file-path"
+                        label="File Path"
+                        value={data.filePath}
+                        placeholder="Enter model file directory"
+                        onChange={(value) => onFieldChange("filePath", value)}
+                    />
 
-                        <input
-                            id="file-path"
-                            type="text"
-                            value={data.filePath}
-                            onChange={(event) =>
-                                onFieldChange("filePath", event.target.value)
-                            }
-                            placeholder="Enter model file directory"
-                        />
-                    </div>
-
-                    <div className="form-field">
-                        <label htmlFor="iteration">Iteration</label>
-
-                        <input
-                            id="iteration"
-                            type="number"
-                            min="1"
-                            step="1"
-                            value={editableGeneralInput.iteration}
-                            aria-invalid={errors.iteration !== ""}
-                            aria-describedby={
-                                errors.iteration ? "iteration-error" : undefined
-                            }
-                            onChange={(event) =>
-                                onEditableGeneralInputChange(
-                                    "iteration",
-                                    event.target.value,
-                                )
-                            }
-                        />
-                        {errors.iteration && (
-                            <p id="iteration-error" className="input-error">
-                                {errors.iteration}
-                            </p>
-                        )}
-                    </div>
+                    <NumberField
+                        id="iteration"
+                        label="Iteration"
+                        min={1}
+                        step={1}
+                        value={editableGeneralInput.iteration}
+                        error={errors.iteration}
+                        onChange={(value) =>
+                            onEditableGeneralInputChange("iteration", value)
+                        }
+                    />
                 </div>
             </section>
 
@@ -121,19 +102,13 @@ function GeneralInput({
                 </div>
 
                 <div className="form-grid">
-                    <div className="form-field">
-                        <label htmlFor="base-url">Base URL</label>
-
-                        <input
-                            id="base-url"
-                            type="text"
-                            value={data.baseUrl}
-                            onChange={(event) =>
-                                onFieldChange("baseUrl", event.target.value)
-                            }
-                            placeholder="Enter MIDAS API base URL"
-                        />
-                    </div>
+                    <TextField
+                        id="base-url"
+                        label="Base URL"
+                        value={data.baseUrl}
+                        placeholder="Enter MIDAS API base URL"
+                        onChange={(value) => onFieldChange("baseUrl", value)}
+                    />
 
                     <div className="form-field">
                         <label htmlFor="mapi-key">MAPI Key</label>
@@ -161,91 +136,43 @@ function GeneralInput({
                 </div>
 
                 <div className="form-grid">
-                    <div className="form-field">
-                        <label htmlFor="force-unit">Force Unit</label>
+                    <SelectField
+                        id="force-unit"
+                        label="Force Unit"
+                        value={data.forceUnit}
+                        options={["kgf", "tonf", "N", "kN", "lbf", "kips"]}
+                        onChange={(value) => onFieldChange("forceUnit", value)}
+                    />
 
-                        <select
-                            id="force-unit"
-                            value={data.forceUnit}
-                            onChange={(event) =>
-                                onFieldChange("forceUnit", event.target.value)
-                            }
-                        >
-                            <option value="kgf">kgf</option>
-                            <option value="tonf">tonf</option>
-                            <option value="N">N</option>
-                            <option value="kN">kN</option>
-                            <option value="lbf">lbf</option>
-                            <option value="kips">kips</option>
-                        </select>
-                    </div>
+                    <SelectField
+                        id="distance-unit"
+                        label="Distance Unit"
+                        value={data.distanceUnit}
+                        options={["mm", "cm", "m", "in", "ft"]}
+                        onChange={(value) =>
+                            onFieldChange("distanceUnit", value)
+                        }
+                    />
 
-                    <div className="form-field">
-                        <label htmlFor="distance-unit">Distance Unit</label>
+                    <SelectField
+                        id="design-code"
+                        label="Design Code"
+                        value={data.designCode}
+                        options={["IS(RC)", "IRS(RC)", "IRC(RC)"]}
+                        onChange={(value) => onFieldChange("designCode", value)}
+                    />
 
-                        <select
-                            id="distance-unit"
-                            value={data.distanceUnit}
-                            onChange={(event) =>
-                                onFieldChange(
-                                    "distanceUnit",
-                                    event.target.value,
-                                )
-                            }
-                        >
-                            <option value="mm">mm</option>
-                            <option value="cm">cm</option>
-                            <option value="m">m</option>
-                            <option value="in">in</option>
-                            <option value="ft">ft</option>
-                        </select>
-                    </div>
-
-                    <div className="form-field">
-                        <label htmlFor="design-code">Design Code</label>
-
-                        <select
-                            id="design-code"
-                            value={data.designCode}
-                            onChange={(event) =>
-                                onFieldChange("designCode", event.target.value)
-                            }
-                        >
-                            <option value="IS(RC)">IS(RC)</option>
-                            <option value="IRS(RC)">IRS(RC)</option>
-                            <option value="IRC(RC)">IRC(RC)</option>
-                        </select>
-                    </div>
-
-                    <div className="form-field">
-                        <label htmlFor="number-of-piers">Number of Piers</label>
-
-                        <input
-                            id="number-of-piers"
-                            type="number"
-                            min="1"
-                            step="1"
-                            value={editableGeneralInput.numberOfPiers}
-                            aria-invalid={errors.numberOfPiers !== ""}
-                            aria-describedby={
-                                errors.numberOfPiers
-                                    ? "pier-count-error"
-                                    : undefined
-                            }
-                            onChange={(event) => {
-                                onEditableGeneralInputChange(
-                                    "numberOfPiers",
-                                    event.target.value,
-                                );
-                            }}
-                        />
-
-                        {errors.numberOfPiers && (
-                            <p id="pier-count-error" className="input-error">
-                                {errors.numberOfPiers}
-                            </p>
-                        )}
-                    </div>
+                    <NumberField
+                        id="number-of-piers"
+                        label="Number of Piers"
+                        min={1}
+                        step={1}
+                        value={editableGeneralInput.numberOfPiers}
+                        error={errors.numberOfPiers}
+                        onChange={(value) =>
+                            onEditableGeneralInputChange("numberOfPiers", value)
+                        }
+                    />
                 </div>
             </section>
             <div className="form-status">

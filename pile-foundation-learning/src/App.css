@@ -194,16 +194,6 @@ footer {
     }
 }
 
-.form-field input[aria-invalid="true"] {
-    border-color: #dc3545;
-}
-
-.input-error {
-    margin: 0;
-    color: #dc3545;
-    font-size: 12px;
-}
-
 .form-status {
     margin: 20px 0;
     padding: 14px 18px;
