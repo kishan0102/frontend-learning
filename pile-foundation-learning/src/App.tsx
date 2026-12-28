@@ -11,7 +11,15 @@ import type {
     GeneralInputData,
     GeneralInputEditableData,
 } from "./components/types/generalInput";
+
+import type {
+    GeoTechInputDraft,
+    GeoTechSetupDraft,
+} from "./components/types/geotechInput";
+
+// utilities
 import { validatePositiveInteger } from "./utils/validation";
+import { generateBoreholes } from "./utils/boreholeGeneration";
 
 const initialGeneralInput: GeneralInputData = {
     projectName: "",
@@ -30,6 +38,14 @@ const initialGeneralInput: GeneralInputData = {
     numberOfPiers: 1,
 };
 
+const initialGeoTechInput: GeoTechInputDraft = {
+    setup: {
+        numberOfBoreholes: "",
+        maxBoreholeDepth: "",
+    },
+    boreholes: [],
+};
+
 function App() {
     const [activeTab, setActiveTab] = useState("General Input");
     const [generalInput, setGeneralInput] =
@@ -40,6 +56,9 @@ function App() {
             numberOfPiers: String(initialGeneralInput.numberOfPiers),
             iteration: String(initialGeneralInput.iteration),
         });
+
+    const [geoTechInput, setGeoTechInput] =
+        useState<GeoTechInputDraft>(initialGeoTechInput);
 
     function handleGeneralInputChange<K extends keyof GeneralInputData>(
         propertyName: K,
@@ -66,6 +85,47 @@ function App() {
         }
     }
 
+    function handleGeoTechSetupChange<K extends keyof GeoTechSetupDraft>(
+        propertyName: K,
+        value: GeoTechSetupDraft[K],
+    ) {
+        setGeoTechInput((previous) => ({
+            ...previous,
+            setup: {
+                ...previous.setup,
+                [propertyName]: value,
+            },
+        }));
+    }
+
+    function handleSetupBoreholes() {
+        const { numberOfBoreholes, maxBoreholeDepth } = geoTechInput.setup;
+
+        const numberError = validatePositiveInteger(
+            numberOfBoreholes,
+            "Number of Boreholes",
+        );
+
+        const depthError = validatePositiveInteger(
+            maxBoreholeDepth,
+            "Maximum Borehole Depth",
+        );
+
+        if (numberError || depthError) {
+            return;
+        }
+
+        const boreholes = generateBoreholes(
+            Number(numberOfBoreholes),
+            Number(maxBoreholeDepth),
+        );
+
+        setGeoTechInput((previous) => ({
+            ...previous,
+            boreholes,
+        }));
+    }
+
     return (
         <div>
             <Header />
@@ -76,6 +136,9 @@ function App() {
                 onGeneralInputChange={handleGeneralInputChange}
                 editableGeneralInput={editableGeneralInput}
                 onEditableGeneralInputChange={handleEditableGeneralInputChange}
+                geoTechInput={geoTechInput}
+                onGeoTechSetupChange={handleGeoTechSetupChange}
+                onSetupBoreholes={handleSetupBoreholes}
             />
             <Footer />
         </div>

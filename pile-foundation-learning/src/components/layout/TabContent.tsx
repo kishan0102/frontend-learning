@@ -15,6 +15,11 @@ import type {
     GeneralInputEditableChangeHandler,
 } from "../types/generalInput";
 
+import type {
+    GeoTechInputDraft,
+    GeoTechSetupChangeHandler,
+} from "../types/geotechInput";
+
 // Props
 interface TabContentProp {
     activeTab: string;
@@ -24,6 +29,10 @@ interface TabContentProp {
 
     editableGeneralInput: GeneralInputEditableData;
     onEditableGeneralInputChange: GeneralInputEditableChangeHandler;
+
+    geoTechInput: GeoTechInputDraft;
+    onGeoTechSetupChange: GeoTechSetupChangeHandler;
+    onSetupBoreholes: () => void;
 }
 
 function TabContent({
@@ -32,6 +41,9 @@ function TabContent({
     onGeneralInputChange,
     editableGeneralInput,
     onEditableGeneralInputChange,
+    geoTechInput,
+    onGeoTechSetupChange,
+    onSetupBoreholes,
 }: TabContentProp) {
     if (activeTab === "General Input") {
         return (
@@ -45,7 +57,13 @@ function TabContent({
     }
 
     if (activeTab === "GeoTech Input") {
-        return <GeoTechInput />;
+        return (
+            <GeoTechInput
+                data={geoTechInput}
+                onSetupChange={onGeoTechSetupChange}
+                onSetupBoreholes={onSetupBoreholes}
+            />
+        );
     }
 
     if (activeTab === "Geometric Input") {
