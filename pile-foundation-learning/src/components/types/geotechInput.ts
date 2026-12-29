@@ -24,3 +24,15 @@ export type GeoTechSetupChangeHandler = <K extends keyof GeoTechSetupDraft>(
     propertyName: K,
     value: GeoTechSetupDraft[K],
 ) => void;
+
+// Exclude will exclude the field from the existing interface SrpingDraft
+// The key of SpringDraft is "id" | "depth" | "staticSpring" | "dynamicSpring"
+// The key of SpringRowField is "depth" | "staticSpring" | "dynamicSpring"
+export type SpringRowField = Exclude<keyof SpringRowDraft, "id">;
+
+export type SpringRowChangeHandler = <K extends SpringRowField>(
+    boreholeNumber: number,
+    rowId: number,
+    propertyName: K,
+    value: SpringRowDraft[K],
+) => void;

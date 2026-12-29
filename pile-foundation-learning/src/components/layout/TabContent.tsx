@@ -18,6 +18,7 @@ import type {
 import type {
     GeoTechInputDraft,
     GeoTechSetupChangeHandler,
+    SpringRowChangeHandler,
 } from "../types/geotechInput";
 
 // Props
@@ -33,6 +34,7 @@ interface TabContentProp {
     geoTechInput: GeoTechInputDraft;
     onGeoTechSetupChange: GeoTechSetupChangeHandler;
     onSetupBoreholes: () => void;
+    onSpringRowChange: SpringRowChangeHandler;
 }
 
 function TabContent({
@@ -44,6 +46,7 @@ function TabContent({
     geoTechInput,
     onGeoTechSetupChange,
     onSetupBoreholes,
+    onSpringRowChange,
 }: TabContentProp) {
     if (activeTab === "General Input") {
         return (
@@ -62,6 +65,7 @@ function TabContent({
                 data={geoTechInput}
                 onSetupChange={onGeoTechSetupChange}
                 onSetupBoreholes={onSetupBoreholes}
+                onSpringRowChange={onSpringRowChange}
             />
         );
     }

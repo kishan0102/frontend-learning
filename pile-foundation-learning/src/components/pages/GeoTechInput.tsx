@@ -1,9 +1,11 @@
 import FormSection from "../ui/FormSection";
 import NumberField from "../ui/NumberField";
+import BoreholeTable from "../geotech/BoreholeTable";
 
 import type {
     GeoTechInputDraft,
     GeoTechSetupChangeHandler,
+    SpringRowChangeHandler,
 } from "../types/geotechInput";
 
 import { validatePositiveInteger } from "../../utils/validation";
@@ -12,12 +14,14 @@ interface GeoTechInputProps {
     data: GeoTechInputDraft;
     onSetupChange: GeoTechSetupChangeHandler;
     onSetupBoreholes: () => void;
+    onSpringRowChange: SpringRowChangeHandler;
 }
 
 function GeoTechInput({
     data,
     onSetupChange,
     onSetupBoreholes,
+    onSpringRowChange,
 }: GeoTechInputProps) {
     return (
         <main className="page-content">
@@ -68,7 +72,10 @@ function GeoTechInput({
                     key={borehole.boreholeNumber}
                     title={`Borehole ${borehole.boreholeNumber}`}
                 >
-                    <p>Number of spring rows: {borehole.rows.length}</p>
+                    <BoreholeTable
+                        borehole={borehole}
+                        onSpringRowChange={onSpringRowChange}
+                    />
                 </FormSection>
             ))}
         </main>

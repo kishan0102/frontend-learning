@@ -15,6 +15,8 @@ import type {
 import type {
     GeoTechInputDraft,
     GeoTechSetupDraft,
+    SpringRowField,
+    SpringRowDraft,
 } from "./components/types/geotechInput";
 
 // utilities
@@ -126,6 +128,32 @@ function App() {
         }));
     }
 
+    function handleSpringRowChange<K extends SpringRowField>(
+        boreholeNumber: number,
+        rowId: number,
+        propertyName: K,
+        value: SpringRowDraft[K],
+    ) {
+        setGeoTechInput((previous) => ({
+            ...previous,
+            boreholes: previous.boreholes.map((borehole) =>
+                borehole.boreholeNumber === boreholeNumber
+                    ? {
+                          ...borehole,
+                          rows: borehole.rows.map((row) =>
+                              row.id === rowId
+                                  ? {
+                                        ...row,
+                                        [propertyName]: value,
+                                    }
+                                  : row,
+                          ),
+                      }
+                    : borehole,
+            ),
+        }));
+    }
+
     return (
         <div>
             <Header />
@@ -139,6 +167,7 @@ function App() {
                 geoTechInput={geoTechInput}
                 onGeoTechSetupChange={handleGeoTechSetupChange}
                 onSetupBoreholes={handleSetupBoreholes}
+                onSpringRowChange={handleSpringRowChange}
             />
             <Footer />
         </div>
