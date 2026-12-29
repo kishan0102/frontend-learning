@@ -15,13 +15,20 @@ import type {
 import type {
     GeoTechInputDraft,
     GeoTechSetupDraft,
-    SpringRowField,
+    SpringEditableField,
     SpringRowDraft,
 } from "./components/types/geotechInput";
 
 // utilities
-import { validatePositiveInteger } from "./utils/validation";
-import { generateBoreholes } from "./utils/boreholeGeneration";
+import {
+    validatePositiveInteger,
+    validateGeoTechSetup,
+} from "./utils/validation";
+
+import {
+    generateBoreholes,
+    hasEditedBoreholes,
+} from "./utils/boreholeGeneration";
 
 const initialGeneralInput: GeneralInputData = {
     projectName: "",
@@ -49,7 +56,14 @@ const initialGeoTechInput: GeoTechInputDraft = {
 };
 
 function App() {
+    //------------------------------
+    // State Management
+    //------------------------------
+
+    // ActiveTab State
     const [activeTab, setActiveTab] = useState("General Input");
+
+    // General Input Tab State
     const [generalInput, setGeneralInput] =
         useState<GeneralInputData>(initialGeneralInput);
 
@@ -59,9 +73,15 @@ function App() {
             iteration: String(initialGeneralInput.iteration),
         });
 
+    // GeoTech Input Tab State
     const [geoTechInput, setGeoTechInput] =
         useState<GeoTechInputDraft>(initialGeoTechInput);
 
+    //-----------------------------------------------
+    // Setter Function & handler functions
+    //-----------------------------------------------
+
+    // General Input
     function handleGeneralInputChange<K extends keyof GeneralInputData>(
         propertyName: K,
         value: GeneralInputData[K],
@@ -72,6 +92,7 @@ function App() {
         }));
     }
 
+    // General (Editable)Input
     function handleEditableGeneralInputChange<
         K extends keyof GeneralInputEditableData,
     >(propertyName: K, value: GeneralInputEditableData[K]) {
@@ -87,6 +108,7 @@ function App() {
         }
     }
 
+    // Geotech Input Setup
     function handleGeoTechSetupChange<K extends keyof GeoTechSetupDraft>(
         propertyName: K,
         value: GeoTechSetupDraft[K],
@@ -100,21 +122,23 @@ function App() {
         }));
     }
 
+    // Geotech borehole array
     function handleSetupBoreholes() {
         const { numberOfBoreholes, maxBoreholeDepth } = geoTechInput.setup;
+        const errors = validateGeoTechSetup(geoTechInput.setup);
 
-        const numberError = validatePositiveInteger(
-            numberOfBoreholes,
-            "Number of Boreholes",
-        );
-
-        const depthError = validatePositiveInteger(
-            maxBoreholeDepth,
-            "Maximum Borehole Depth",
-        );
-
-        if (numberError || depthError) {
+        if (Object.values(errors).some((error) => error !== "")) {
             return;
+        }
+
+        if (hasEditedBoreholes(geoTechInput.boreholes)) {
+            const shouldRegenerate = window.confirm(
+                "Regenerating boreholes will delete the existing spring data. Do you want to continue?",
+            );
+
+            if (!shouldRegenerate) {
+                return;
+            }
         }
 
         const boreholes = generateBoreholes(
@@ -128,7 +152,8 @@ function App() {
         }));
     }
 
-    function handleSpringRowChange<K extends SpringRowField>(
+    // Geotech Table row field
+    function handleSpringRowChange<K extends SpringEditableField>(
         boreholeNumber: number,
         rowId: number,
         propertyName: K,
@@ -159,11 +184,14 @@ function App() {
             <Header />
             <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
             <TabContent
+                //Tab
                 activeTab={activeTab}
+                // General Input
                 generalInput={generalInput}
                 onGeneralInputChange={handleGeneralInputChange}
                 editableGeneralInput={editableGeneralInput}
                 onEditableGeneralInputChange={handleEditableGeneralInputChange}
+                // GeoTech Input
                 geoTechInput={geoTechInput}
                 onGeoTechSetupChange={handleGeoTechSetupChange}
                 onSetupBoreholes={handleSetupBoreholes}

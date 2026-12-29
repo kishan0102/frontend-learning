@@ -4,6 +4,13 @@ import type {
     GeneralInputValidationErrors,
 } from "../components/types/generalInput";
 
+import type {
+    GeoTechSetupDraft,
+    GeoTechSetupValidationErrors,
+    SpringRowDraft,
+    SpringRowValidationErrors,
+} from "../components/types/geotechInput";
+
 export function validatePositiveInteger(
     value: string,
     fieldName: string,
@@ -55,4 +62,73 @@ export function validateGeneralInput(
     );
 
     return errors;
+}
+
+const MAX_GENERATED_SPRING_ROWS = 2000;
+
+export function validateGeoTechSetup(
+    setup: GeoTechSetupDraft,
+): GeoTechSetupValidationErrors {
+    const errors: GeoTechSetupValidationErrors = {
+        numberOfBoreholes: validatePositiveInteger(
+            setup.numberOfBoreholes,
+            "Number of Boreholes",
+        ),
+
+        maxBoreholeDepth: validatePositiveInteger(
+            setup.maxBoreholeDepth,
+            "Maximum Borehole Depth",
+        ),
+
+        totalRows: "",
+    };
+
+    if (!errors.numberOfBoreholes && !errors.maxBoreholeDepth) {
+        const totalRows =
+            Number(setup.numberOfBoreholes) * Number(setup.maxBoreholeDepth);
+
+        if (totalRows > MAX_GENERATED_SPRING_ROWS) {
+            errors.totalRows = `Maximum ${MAX_GENERATED_SPRING_ROWS} spring rows are allowed`;
+        }
+    }
+
+    return errors;
+}
+
+export function validateFiniteNumber(
+    value: string,
+    fieldName: string,
+    allowEmpty: boolean = false,
+): string {
+    if (value.trim() === "") {
+        return allowEmpty ? "" : `${fieldName} is required`;
+    }
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        return `${fieldName} must be a valid finite number`;
+    }
+
+    return "";
+}
+
+export function validateSpringRow(
+    row: SpringRowDraft,
+): SpringRowValidationErrors {
+    return {
+        depth: validateFiniteNumber(row.depth, "Depth"),
+
+        staticSpring: validateFiniteNumber(
+            row.staticSpring,
+            "Static Spring",
+            true,
+        ),
+
+        dynamicSpring: validateFiniteNumber(
+            row.dynamicSpring,
+            "Dynamic Spring",
+            true,
+        ),
+    };
 }

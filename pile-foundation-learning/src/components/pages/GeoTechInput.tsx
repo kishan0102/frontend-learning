@@ -8,7 +8,7 @@ import type {
     SpringRowChangeHandler,
 } from "../types/geotechInput";
 
-import { validatePositiveInteger } from "../../utils/validation";
+import { validateGeoTechSetup } from "../../utils/validation";
 
 interface GeoTechInputProps {
     data: GeoTechInputDraft;
@@ -23,6 +23,10 @@ function GeoTechInput({
     onSetupBoreholes,
     onSpringRowChange,
 }: GeoTechInputProps) {
+    const errors = validateGeoTechSetup(data.setup);
+
+    const isSetupValid = Object.values(errors).every((error) => error === "");
+
     return (
         <main className="page-content">
             <div className="page-heading">
@@ -40,10 +44,7 @@ function GeoTechInput({
                     min={1}
                     step={1}
                     value={data.setup.numberOfBoreholes}
-                    error={validatePositiveInteger(
-                        data.setup.numberOfBoreholes,
-                        "Number of Boreholes",
-                    )}
+                    error={errors.numberOfBoreholes}
                     onChange={(value) =>
                         onSetupChange("numberOfBoreholes", value)
                     }
@@ -55,17 +56,23 @@ function GeoTechInput({
                     min={1}
                     step={1}
                     value={data.setup.maxBoreholeDepth}
-                    error={validatePositiveInteger(
-                        data.setup.maxBoreholeDepth,
-                        "Maximum Borehole Depth",
-                    )}
+                    error={errors.maxBoreholeDepth}
                     onChange={(value) =>
                         onSetupChange("maxBoreholeDepth", value)
                     }
                 />
-                <button type="button" onClick={onSetupBoreholes}>
+                <button
+                    type="button"
+                    disabled={!isSetupValid}
+                    onClick={onSetupBoreholes}
+                >
                     Setup Borehole Data
                 </button>
+                {errors.totalRows && (
+                    <p className="input-error" role="alert">
+                        {errors.totalRows}
+                    </p>
+                )}
             </FormSection>
             {data.boreholes.map((borehole) => (
                 <FormSection

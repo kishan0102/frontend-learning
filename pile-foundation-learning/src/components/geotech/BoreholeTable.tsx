@@ -6,7 +6,10 @@ import type {
     BoreholeDraft,
     SpringRowField,
     SpringRowChangeHandler,
+    SpringRowValidationErrors,
 } from "../types/geotechInput";
+
+import { validateSpringRow } from "../../utils/validation";
 
 interface BoreholeTableProps {
     borehole: BoreholeDraft;
@@ -18,6 +21,7 @@ const boreholeColumns: readonly TableColumn<SpringRowField>[] = [
         field: "depth",
         header: "Depth of Spring",
         inputType: "number",
+        readOnly: true,
     },
     {
         field: "staticSpring",
@@ -32,14 +36,27 @@ const boreholeColumns: readonly TableColumn<SpringRowField>[] = [
 ];
 
 function BoreholeTable({ borehole, onSpringRowChange }: BoreholeTableProps) {
+    const errorsByRow = new Map<number, SpringRowValidationErrors>(
+        borehole.rows.map((row) => [row.id, validateSpringRow(row)]),
+    );
     return (
         <EditableTable<SpringRowField, number>
             name={`Borehole ${borehole.boreholeNumber}`}
             columns={boreholeColumns}
             rows={borehole.rows}
-            onCellChange={(rowId, field, value) =>
-                onSpringRowChange(borehole.boreholeNumber, rowId, field, value)
+            getCellError={(rowId, field) =>
+                errorsByRow.get(rowId)?.[field] ?? ""
             }
+            onCellChange={(rowId, field, value) => {
+                if (field !== "depth") {
+                    onSpringRowChange(
+                        borehole.boreholeNumber,
+                        rowId,
+                        field,
+                        value,
+                    );
+                }
+            }}
         />
     );
 }

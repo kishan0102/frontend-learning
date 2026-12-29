@@ -14,3 +14,16 @@ export function generateBoreholes(
         })),
     }));
 }
+
+export function hasEditedBoreholes(
+    boreholes: readonly BoreholeDraft[],
+): boolean {
+    return boreholes.some((borehole) =>
+        borehole.rows.some(
+            (row, rowIndex) =>
+                row.depth !== String(rowIndex) ||
+                row.staticSpring !== "" ||
+                row.dynamicSpring !== "",
+        ),
+    );
+}
