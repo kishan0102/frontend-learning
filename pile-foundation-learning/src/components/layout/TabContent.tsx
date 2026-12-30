@@ -1,4 +1,6 @@
-// Compoenents
+//------------------------------
+// components
+//------------------------------
 import GeneralInput from "../pages/GeneralInput";
 import GeoTechInput from "../pages/GeoTechInput";
 import GeometricInput from "../pages/GeometricInput";
@@ -7,7 +9,9 @@ import LoadCombination from "../pages/LoadCombination";
 import StoredData from "../pages/StoredData";
 import ForceExtraction from "../pages/ForceExtraction";
 
-// Types
+//------------------------------
+// types
+//------------------------------
 import type {
     GeneralInputData,
     GeneralInputChangeHandler,
@@ -20,6 +24,13 @@ import type {
     GeoTechSetupChangeHandler,
     SpringRowChangeHandler,
 } from "../types/geotechInput";
+
+import type {
+    GeometricInputData,
+    GeometricInputEditableData,
+    GeometricInputChangeHandler,
+    GeometricInputEditableChangeHandler,
+} from "../types/geometricInput";
 
 // Props
 interface TabContentProp {
@@ -35,6 +46,12 @@ interface TabContentProp {
     onGeoTechSetupChange: GeoTechSetupChangeHandler;
     onSetupBoreholes: () => void;
     onSpringRowChange: SpringRowChangeHandler;
+
+    geometricInput: GeometricInputData;
+    onGeometricInputChange: GeometricInputChangeHandler;
+
+    editableGeometricInput: GeometricInputEditableData;
+    onEditableGeometricInputChange: GeometricInputEditableChangeHandler;
 }
 
 function TabContent({
@@ -47,6 +64,10 @@ function TabContent({
     onGeoTechSetupChange,
     onSetupBoreholes,
     onSpringRowChange,
+    geometricInput,
+    onGeometricInputChange,
+    editableGeometricInput,
+    onEditableGeometricInputChange,
 }: TabContentProp) {
     if (activeTab === "General Input") {
         return (
@@ -71,7 +92,16 @@ function TabContent({
     }
 
     if (activeTab === "Geometric Input") {
-        return <GeometricInput />;
+        return (
+            <GeometricInput
+                data={geometricInput}
+                onFieldChange={onGeometricInputChange}
+                numberOfPiers={generalInput.numberOfPiers}
+                numberOfBoreholes={geoTechInput.setup.numberOfBoreholes}
+                editableGeometricInput={editableGeometricInput}
+                onEditableGeometricInputChange={onEditableGeometricInputChange}
+            />
+        );
     }
 
     if (activeTab === "Loading Input") {

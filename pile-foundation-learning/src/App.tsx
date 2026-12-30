@@ -1,4 +1,6 @@
+//------------------------------
 // components
+//------------------------------
 import "./App.css";
 import { useState } from "react";
 import Header from "./components/layout/Header";
@@ -6,12 +8,17 @@ import TabNavigation from "./components/layout/TabNavigation";
 import { Footer } from "./components/layout/Footer";
 import TabContent from "./components/layout/TabContent";
 
+//------------------------------
 // types
+//------------------------------
+
+// General Input
 import type {
     GeneralInputData,
     GeneralInputEditableData,
 } from "./components/types/generalInput";
 
+// GeoTech Input
 import type {
     GeoTechInputDraft,
     GeoTechSetupDraft,
@@ -19,7 +26,15 @@ import type {
     SpringRowDraft,
 } from "./components/types/geotechInput";
 
+// Geometric Input
+import type {
+    GeometricInputData,
+    GeometricInputEditableData,
+} from "./components/types/geometricInput";
+
+//------------------------------
 // utilities
+//------------------------------
 import {
     validatePositiveInteger,
     validateGeoTechSetup,
@@ -55,6 +70,92 @@ const initialGeoTechInput: GeoTechInputDraft = {
     boreholes: [],
 };
 
+const initialGeometricInput: GeometricInputData = {
+    pierNumber: "",
+    boreholeNumber: "",
+    pierDistance: 0,
+
+    pileDiameter: 0,
+    pileLength: 0,
+    numberOfPiles: "",
+    pileSpacingX: 0,
+    pileSpacingY: 0,
+    concreteGradePile: "",
+
+    pilecapOrientation: "",
+    pilecapDepth: 0,
+    pilecapThickness: 0,
+    pilecapOffset: 0,
+    concreteGradePilecap: "",
+
+    pierHeight: 0,
+    pierDiameter: 0,
+    concreteGradePier: "",
+
+    piercapThicknessLarger: 0,
+    piercapThicknessSmaller: 0,
+    piercapCG: 0,
+    piercapWidthLongitudinal: 0,
+    piercapWidthTransverse: 0,
+    bearingOffsetLongitudinal: 0,
+    bearingOffsetTransverse: 0,
+    bearingHeight: 0,
+    bearingccTransverse: 0,
+    concreteGradePiercap: "",
+
+    seismicArresterHeight: 0,
+    superstructureCGHeight: 0,
+    railHeight: 0,
+    trainCGHeight: 0,
+    exposedtrainCGHeight: 0,
+
+    verticalSpringStatic: 0,
+    verticalSpringDynamic: 0,
+};
+
+const initialEditableGeometricInput: GeometricInputEditableData = {
+    pierNumber: "",
+    boreholeNumber: "",
+    pierDistance: "",
+
+    pileDiameter: "",
+    pileLength: "",
+    numberOfPiles: "",
+    pileSpacingX: "",
+    pileSpacingY: "",
+    concreteGradePile: "",
+
+    pilecapOrientation: "",
+    pilecapDepth: "",
+    pilecapThickness: "",
+    pilecapOffset: "",
+    concreteGradePilecap: "",
+
+    pierHeight: "",
+    pierDiameter: "",
+    concreteGradePier: "",
+
+    piercapThicknessLarger: "",
+    piercapThicknessSmaller: "",
+    piercapCG: "",
+    piercapWidthLongitudinal: "",
+    piercapWidthTransverse: "",
+    bearingOffsetLongitudinal: "",
+    bearingOffsetTransverse: "",
+    bearingHeight: "",
+    bearingccTransverse: "",
+    concreteGradePiercap: "",
+
+    seismicArresterHeight: "",
+    superstructureCGHeight: "",
+    railHeight: "",
+    trainCGHeight: "",
+    exposedtrainCGHeight: "",
+
+    verticalSpringStatic: "",
+    verticalSpringDynamic: "",
+};
+
 function App() {
     //------------------------------
     // State Management
@@ -76,6 +177,14 @@ function App() {
     // GeoTech Input Tab State
     const [geoTechInput, setGeoTechInput] =
         useState<GeoTechInputDraft>(initialGeoTechInput);
+
+    // Geometric Input Tab State
+    const [geometricInput, setGeometricInput] = useState<GeometricInputData>(
+        initialGeometricInput,
+    );
+
+    const [editableGeometricInput, setEditableGeometricInput] =
+        useState<GeometricInputEditableData>(initialEditableGeometricInput);
 
     //-----------------------------------------------
     // Setter Function & handler functions
@@ -179,6 +288,27 @@ function App() {
         }));
     }
 
+    // Geometric Input Setup
+    function handleGeometricInputChange<K extends keyof GeometricInputData>(
+        propertyName: K,
+        value: GeometricInputData[K],
+    ) {
+        setGeometricInput((previous) => ({
+            ...previous,
+            [propertyName]: value,
+        }));
+    }
+
+    // Geometric Editable Input Setup
+    function handleEditableGeometricInputChange<
+        K extends keyof GeometricInputEditableData,
+    >(propertyName: K, value: GeometricInputEditableData[K]) {
+        setGeometricInput((previous) => ({
+            ...previous,
+            [propertyName]: value,
+        }));
+    }
+
     return (
         <div>
             <Header />
@@ -196,6 +326,13 @@ function App() {
                 onGeoTechSetupChange={handleGeoTechSetupChange}
                 onSetupBoreholes={handleSetupBoreholes}
                 onSpringRowChange={handleSpringRowChange}
+                // Geometric Input
+                geometricInput={geometricInput}
+                onGeometricInputChange={handleGeometricInputChange}
+                editableGeometricInput={editableGeometricInput}
+                onEditableGeometricInputChange={
+                    handleEditableGeometricInputChange
+                }
             />
             <Footer />
         </div>
