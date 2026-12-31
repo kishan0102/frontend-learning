@@ -37,6 +37,11 @@ import type {
     LoadingInputData,
 } from "../types/loadingInput";
 
+import type {
+    LoadCombinationInputData,
+    LoadCombinationChangeHandler,
+} from "../types/loadcombination";
+
 // Props
 interface TabContentProp {
     activeTab: string;
@@ -60,6 +65,9 @@ interface TabContentProp {
 
     loadingInput: LoadingInputData;
     onLoadingRowChange: LoadingInputChangeHandler;
+
+    loadCombinationInput: LoadCombinationInputData;
+    onLoadCombinationRowChange: LoadCombinationChangeHandler;
 }
 
 function TabContent({
@@ -78,6 +86,8 @@ function TabContent({
     onEditableGeometricInputChange,
     loadingInput,
     onLoadingRowChange,
+    loadCombinationInput,
+    onLoadCombinationRowChange,
 }: TabContentProp) {
     if (activeTab === "General") {
         return (
@@ -124,7 +134,12 @@ function TabContent({
     }
 
     if (activeTab === "Load Combination") {
-        return <LoadCombination />;
+        return (
+            <LoadCombination
+                data={loadCombinationInput}
+                onLoadCombinationRowChange={onLoadCombinationRowChange}
+            />
+        );
     }
 
     if (activeTab === "Force Extraction") {

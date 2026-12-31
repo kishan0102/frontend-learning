@@ -39,6 +39,13 @@ import type {
     LoadTableEditableField,
 } from "./components/types/loadingInput";
 
+// Load Combination
+import type {
+    LoadCombinationRow,
+    LoadCombinationInputData,
+    LoadCombinationTableEditableField,
+} from "./components/types/loadcombination";
+
 //------------------------------
 // utilities
 //------------------------------
@@ -53,6 +60,7 @@ import {
 } from "./utils/boreholeGeneration";
 
 import { generateLoadTables } from "./utils/loadTableGeneration";
+import { generateLoadCombinationTable } from "./utils/loadCombinationGeneration";
 
 const initialGeneralInput: GeneralInputData = {
     projectName: "",
@@ -199,6 +207,12 @@ function App() {
     const [loadingInput, setLoadingInput] = useState<LoadingInputData>(() => ({
         loadTables: generateLoadTables(),
     }));
+
+    // Load Combination Input Tab State
+    const [loadCombinationInput, setLoadCombinationInput] =
+        useState<LoadCombinationInputData>(() => ({
+            loadCombinationTables: generateLoadCombinationTable(),
+        }));
 
     //-----------------------------------------------
     // Setter Function & handler functions
@@ -350,6 +364,36 @@ function App() {
         }));
     }
 
+    // Load Combination Table row field
+    function handleLoadCombinationRowChange<
+        K extends LoadCombinationTableEditableField,
+    >(
+        combination: string,
+        rowId: number,
+        propertyName: K,
+        value: LoadCombinationRow[K],
+    ) {
+        setLoadCombinationInput((previous) => ({
+            ...previous,
+            loadCombinationTables: previous.loadCombinationTables.map(
+                (loadCombinationTable) =>
+                    loadCombinationTable.combination === combination
+                        ? {
+                              ...loadCombinationTable,
+                              rows: loadCombinationTable.rows.map((row) =>
+                                  row.id === rowId
+                                      ? {
+                                            ...row,
+                                            [propertyName]: value,
+                                        }
+                                      : row,
+                              ),
+                          }
+                        : loadCombinationTable,
+            ),
+        }));
+    }
+
     return (
         <div>
             <Header />
@@ -377,6 +421,9 @@ function App() {
                 // Loading Input
                 loadingInput={loadingInput}
                 onLoadingRowChange={handleLoadingRowChange}
+                // Load Combination Input
+                loadCombinationInput={loadCombinationInput}
+                onLoadCombinationRowChange={handleLoadCombinationRowChange}
             />
             <Footer />
         </div>
