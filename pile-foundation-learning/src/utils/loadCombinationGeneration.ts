@@ -5,10 +5,10 @@ export function generateLoadCombinationTable(): LoadCombinationTable[] {
     return loadCombinationTableDefinitions.map((definition) => ({
         combination: definition.combination,
 
-        rows: definition.loadcases.map((loadcase, index) => ({
+        rows: definition.rows.map((row, index) => ({
             id: index + 1,
-            loadcase: loadcase,
-            symbol: definition.symbols[index],
+            loadcase: row.loadcase,
+            symbol: row.symbol,
             g_i: "",
             g_ii_a: "",
             g_ii_b: "",
