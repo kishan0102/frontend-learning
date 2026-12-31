@@ -3,22 +3,27 @@ import type { LoadTableDefinition } from "../components/types/loadingInput";
 export const loadTableDefinitions: readonly LoadTableDefinition[] = [
     {
         loadcase: "DL",
+        title: "Dead Load",
         locations: ["Bearing Level", "Piercap CG", "Pilecap CG"],
     },
     {
         loadcase: "SIDL",
+        title: "Super Imposed Dead Load",
         locations: ["Bearing Level"],
     },
     {
         loadcase: "LWR",
+        title: "Long Welded Rail Load",
         locations: ["Bearing Level"],
     },
     {
         loadcase: "OTOS",
+        title: "Live Load OTOS",
         locations: ["Bearing Level L1", "Bearing Level L2", "Rail Level"],
     },
     {
         loadcase: "OTBS",
+        title: "Live Load OTBS",
         locations: [
             "Bearing Level L1",
             "Bearing Level L2",
@@ -29,6 +34,7 @@ export const loadTableDefinitions: readonly LoadTableDefinition[] = [
     },
     {
         loadcase: "BTOS",
+        title: "Live Load BTOS",
         locations: [
             "Bearing Level L1",
             "Bearing Level L2",
@@ -39,6 +45,7 @@ export const loadTableDefinitions: readonly LoadTableDefinition[] = [
     },
     {
         loadcase: "BTBS",
+        title: "Live Load BTBS",
         locations: [
             "Bearing Level L1",
             "Bearing Level L2",
@@ -53,10 +60,12 @@ export const loadTableDefinitions: readonly LoadTableDefinition[] = [
     },
     {
         loadcase: "EQX",
+        title: "Seismic Longitudinal Load",
         locations: ["Seismic Arrester", "Piercap CG", "Pier CG", "Pilecap CG"],
     },
     {
         loadcase: "EQY",
+        title: "Seismic Transverse W/O LL Load",
         locations: [
             "Superstructure CG",
             "Rail Level",
@@ -67,6 +76,7 @@ export const loadTableDefinitions: readonly LoadTableDefinition[] = [
     },
     {
         loadcase: "EQY_LL",
+        title: "Seismic Transverse LL Load",
         locations: [
             "Superstructure CG",
             "Rail Level",
@@ -78,10 +88,12 @@ export const loadTableDefinitions: readonly LoadTableDefinition[] = [
     },
     {
         loadcase: "EQZ_UP",
+        title: "Seismic Vertical UP W/O LL Load",
         locations: ["Bearing Level", "Piercap CG", "Pier CG", "Pilecap CG"],
     },
     {
         loadcase: "EQZ_UP_LL",
+        title: "Seismic Vertical UP LL Load",
         locations: [
             "Bearing Level L1",
             "Bearing Level L2",
@@ -98,10 +110,12 @@ export const loadTableDefinitions: readonly LoadTableDefinition[] = [
     },
     {
         loadcase: "EQZ_DOWN",
+        title: "Seismic Vertical DOWN W/O LL Load",
         locations: ["Bearing Level", "Piercap CG", "Pier CG", "Pilecap CG"],
     },
     {
         loadcase: "EQZ_DOWN_LL",
+        title: "Seismic Vertical DOWN LL Load",
         locations: [
             "Bearing Level L1",
             "Bearing Level L2",
@@ -118,14 +132,17 @@ export const loadTableDefinitions: readonly LoadTableDefinition[] = [
     },
     {
         loadcase: "WLX",
+        title: "Wind Longitudinal W/O Load",
         locations: ["Piercap CG", "Pier Exposed CG"],
     },
     {
         loadcase: "WLX_LL",
+        title: "Wind Longitudinal LL Load",
         locations: ["Piercap CG", "Pier Exposed CG"],
     },
     {
         loadcase: "WLY",
+        title: "Wind Transverse W/O LL Load",
         locations: [
             "Piercap CG",
             "Pier Exposed CG",
@@ -135,6 +152,7 @@ export const loadTableDefinitions: readonly LoadTableDefinition[] = [
     },
     {
         loadcase: "WLY_LL",
+        title: "Wind Transverse LL Load",
         locations: [
             "Piercap CG",
             "Pier Exposed CG",
@@ -144,18 +162,22 @@ export const loadTableDefinitions: readonly LoadTableDefinition[] = [
     },
     {
         loadcase: "WLZ_UP",
+        title: "Wind Vertical UP W/O LL Load",
         locations: ["Bearing Level"],
     },
     {
         loadcase: "WLZ_UP_LL",
+        title: "Wind Vertical UP LL Load",
         locations: ["Bearing Level"],
     },
     {
         loadcase: "WLZ_DOWN",
+        title: "Wind Vertical DOWN W/O LL Load",
         locations: ["Bearing Level"],
     },
     {
         loadcase: "WLZ_DOWN_LL",
+        title: "Wind Vertical DOWN LL Load",
         locations: ["Bearing Level"],
     },
 ];

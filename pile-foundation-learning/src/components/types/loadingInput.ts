@@ -11,6 +11,7 @@ export interface LoadingRow {
 
 export interface LoadingTable {
     loadcase: string;
+    title: string;
     rows: LoadingRow[];
 }
 
@@ -31,5 +32,6 @@ export type LoadingInputChangeHandler = <K extends LoadTableEditableField>(
 
 export interface LoadTableDefinition {
     loadcase: string;
+    title: string;
     locations: readonly string[];
 }

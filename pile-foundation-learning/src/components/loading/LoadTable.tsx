@@ -55,7 +55,7 @@ const loadColumns: readonly TableColumn<LoadTableRowField>[] = [
 function LoadTable({ loadTable, onLoadingRowChange }: LoadTableProps) {
     return (
         <EditableTable<LoadTableRowField, number>
-            name={`${loadTable.loadcase}`}
+            name={`${loadTable.title}`}
             columns={loadColumns}
             rows={loadTable.rows}
             onCellChange={(rowId, field, value) => {

@@ -20,10 +20,7 @@ function LoadingInput({ data, onLoadingRowChange }: LoadingInputProps) {
             </div>
 
             {data.loadTables.map((loadTable) => (
-                <FormSection
-                    key={loadTable.loadcase}
-                    title={loadTable.loadcase}
-                >
+                <FormSection key={loadTable.loadcase} title={loadTable.title}>
                     <LoadTable
                         loadTable={loadTable}
                         onLoadingRowChange={onLoadingRowChange}
