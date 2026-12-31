@@ -24,31 +24,31 @@ function TabNavigation({ activeTab, onTabChange }: TabNavigationProps) {
     return (
         <nav>
             <button
-                className={activeTab === "General Input" ? "active" : ""}
-                onClick={() => handleTabClick("General Input")}
+                className={activeTab === "General" ? "active" : ""}
+                onClick={() => handleTabClick("General")}
             >
-                General Input
+                General
             </button>
 
             <button
-                className={activeTab === "GeoTech Input" ? "active" : ""}
-                onClick={() => handleTabClick("GeoTech Input")}
+                className={activeTab === "GeoTech" ? "active" : ""}
+                onClick={() => handleTabClick("GeoTech")}
             >
-                GeoTech Input
+                GeoTech
             </button>
 
             <button
-                className={activeTab === "Geometric Input" ? "active" : ""}
-                onClick={() => handleTabClick("Geometric Input")}
+                className={activeTab === "Geometry" ? "active" : ""}
+                onClick={() => handleTabClick("Geometry")}
             >
-                Geometric Input
+                Geometry
             </button>
 
             <button
-                className={activeTab === "Loading Input" ? "active" : ""}
-                onClick={() => handleTabClick("Loading Input")}
+                className={activeTab === "Load" ? "active" : ""}
+                onClick={() => handleTabClick("Load")}
             >
-                Loading Input
+                Load
             </button>
 
             <button

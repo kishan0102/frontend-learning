@@ -32,6 +32,13 @@ import type {
     GeometricInputEditableData,
 } from "./components/types/geometricInput";
 
+// Loading Input
+import type {
+    LoadingRow,
+    LoadingInputData,
+    LoadTableEditableField,
+} from "./components/types/loadingInput";
+
 //------------------------------
 // utilities
 //------------------------------
@@ -44,6 +51,8 @@ import {
     generateBoreholes,
     hasEditedBoreholes,
 } from "./utils/boreholeGeneration";
+
+import { generateLoadTables } from "./utils/loadTableGeneration";
 
 const initialGeneralInput: GeneralInputData = {
     projectName: "",
@@ -162,7 +171,7 @@ function App() {
     //------------------------------
 
     // ActiveTab State
-    const [activeTab, setActiveTab] = useState("General Input");
+    const [activeTab, setActiveTab] = useState("General");
 
     // General Input Tab State
     const [generalInput, setGeneralInput] =
@@ -185,6 +194,11 @@ function App() {
 
     const [editableGeometricInput, setEditableGeometricInput] =
         useState<GeometricInputEditableData>(initialEditableGeometricInput);
+
+    // Loading Input Tab State
+    const [loadingInput, setLoadingInput] = useState<LoadingInputData>(() => ({
+        loadTables: generateLoadTables(),
+    }));
 
     //-----------------------------------------------
     // Setter Function & handler functions
@@ -303,9 +317,36 @@ function App() {
     function handleEditableGeometricInputChange<
         K extends keyof GeometricInputEditableData,
     >(propertyName: K, value: GeometricInputEditableData[K]) {
-        setGeometricInput((previous) => ({
+        setEditableGeometricInput((previous) => ({
             ...previous,
             [propertyName]: value,
+        }));
+    }
+
+    // Load Table row field
+    function handleLoadingRowChange<K extends LoadTableEditableField>(
+        loadcase: string,
+        rowId: number,
+        propertyName: K,
+        value: LoadingRow[K],
+    ) {
+        setLoadingInput((previous) => ({
+            ...previous,
+            loadTables: previous.loadTables.map((loadTable) =>
+                loadTable.loadcase === loadcase
+                    ? {
+                          ...loadTable,
+                          rows: loadTable.rows.map((row) =>
+                              row.id === rowId
+                                  ? {
+                                        ...row,
+                                        [propertyName]: value,
+                                    }
+                                  : row,
+                          ),
+                      }
+                    : loadTable,
+            ),
         }));
     }
 
@@ -333,6 +374,9 @@ function App() {
                 onEditableGeometricInputChange={
                     handleEditableGeometricInputChange
                 }
+                // Loading Input
+                loadingInput={loadingInput}
+                onLoadingRowChange={handleLoadingRowChange}
             />
             <Footer />
         </div>

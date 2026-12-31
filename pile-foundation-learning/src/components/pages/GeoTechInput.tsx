@@ -30,7 +30,7 @@ function GeoTechInput({
     return (
         <main className="page-content">
             <div className="page-heading">
-                <h2>GeoTech Input</h2>
+                <h2>GeoTech</h2>
                 <p>Configure boreholes and spring stiffness data.</p>
             </div>
 

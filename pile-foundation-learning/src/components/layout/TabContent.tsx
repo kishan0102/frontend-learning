@@ -32,6 +32,11 @@ import type {
     GeometricInputEditableChangeHandler,
 } from "../types/geometricInput";
 
+import type {
+    LoadingInputChangeHandler,
+    LoadingInputData,
+} from "../types/loadingInput";
+
 // Props
 interface TabContentProp {
     activeTab: string;
@@ -52,6 +57,9 @@ interface TabContentProp {
 
     editableGeometricInput: GeometricInputEditableData;
     onEditableGeometricInputChange: GeometricInputEditableChangeHandler;
+
+    loadingInput: LoadingInputData;
+    onLoadingRowChange: LoadingInputChangeHandler;
 }
 
 function TabContent({
@@ -68,8 +76,10 @@ function TabContent({
     onGeometricInputChange,
     editableGeometricInput,
     onEditableGeometricInputChange,
+    loadingInput,
+    onLoadingRowChange,
 }: TabContentProp) {
-    if (activeTab === "General Input") {
+    if (activeTab === "General") {
         return (
             <GeneralInput
                 data={generalInput}
@@ -80,7 +90,7 @@ function TabContent({
         );
     }
 
-    if (activeTab === "GeoTech Input") {
+    if (activeTab === "GeoTech") {
         return (
             <GeoTechInput
                 data={geoTechInput}
@@ -91,21 +101,26 @@ function TabContent({
         );
     }
 
-    if (activeTab === "Geometric Input") {
+    if (activeTab === "Geometry") {
         return (
             <GeometricInput
                 data={geometricInput}
                 onFieldChange={onGeometricInputChange}
                 numberOfPiers={generalInput.numberOfPiers}
-                numberOfBoreholes={geoTechInput.setup.numberOfBoreholes}
+                numberOfBoreholes={geoTechInput.boreholes.length}
                 editableGeometricInput={editableGeometricInput}
                 onEditableGeometricInputChange={onEditableGeometricInputChange}
             />
         );
     }
 
-    if (activeTab === "Loading Input") {
-        return <LoadingInput />;
+    if (activeTab === "Load") {
+        return (
+            <LoadingInput
+                data={loadingInput}
+                onLoadingRowChange={onLoadingRowChange}
+            />
+        );
     }
 
     if (activeTab === "Load Combination") {
@@ -120,7 +135,7 @@ function TabContent({
         return <StoredData />;
     }
 
-    return <h2>Other Input Page </h2>;
+    return <h2>Other Page </h2>;
 }
 
 export default TabContent;

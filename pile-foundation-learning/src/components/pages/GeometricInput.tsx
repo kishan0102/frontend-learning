@@ -1,5 +1,3 @@
-import type { GeneralInputEditableData } from "../types/generalInput";
-
 import type {
     GeometricInputData,
     GeometricInputChangeHandler,
@@ -15,7 +13,7 @@ interface GeometricInputProps {
     data: GeometricInputData;
     onFieldChange: GeometricInputChangeHandler;
     numberOfPiers: number;
-    numberOfBoreholes: string;
+    numberOfBoreholes: number;
     editableGeometricInput: GeometricInputEditableData;
     onEditableGeometricInputChange: GeometricInputEditableChangeHandler;
 }
@@ -30,14 +28,14 @@ function GeometricInput({
 }: GeometricInputProps) {
     const listOfPiers = Array.from({ length: numberOfPiers }, (_, index) => ({
         value: String(index + 1),
-        label: `${index + 1}`,
+        label: `P${index + 1}`,
     }));
 
     const listOfBoreholes = Array.from(
-        { length: Number(numberOfBoreholes) },
+        { length: numberOfBoreholes },
         (_, index) => ({
             value: String(index + 1),
-            label: `${index + 1}`,
+            label: `BH${index + 1}`,
         }),
     );
 
@@ -48,30 +46,29 @@ function GeometricInput({
 
     const listOfConcreteGrade = Array.from({ length: 11 }, (_, index) => ({
         value: String(5 * (index + 3)),
-        label: `${5 * (index + 3)}`,
+        label: `M${5 * (index + 3)}`,
     }));
 
     return (
         <main className="page-content">
             <div className="page-heading">
-                <h2>Geometric Input</h2>
+                <h2>Geometry</h2>
 
                 <p>
-                    Configure general input, pile input, pilecap input, pier
-                    input, piercap input, superstructure input, and geotech
-                    input.
+                    Configure pier-wise geometry, foundation parameters, and
+                    superstructure properties.
                 </p>
             </div>
 
-            {/* General Input */}
+            {/* General */}
 
             <FormSection
-                title="General Input"
-                description="Basic model identification and file settings"
+                title="General"
+                description="	Select the pier, assign a borehole, and define pier spacing"
             >
                 <SelectField
                     id="pier-number"
-                    label="Pier No."
+                    label="Pier Number"
                     value={data.pierNumber}
                     options={listOfPiers}
                     onChange={(value) => onFieldChange("pierNumber", value)}
@@ -79,15 +76,15 @@ function GeometricInput({
 
                 <SelectField
                     id="borehole-number"
-                    label="Borehole No."
+                    label="Borehole Number"
                     value={data.boreholeNumber}
                     options={listOfBoreholes}
                     onChange={(value) => onFieldChange("boreholeNumber", value)}
                 />
 
                 <NumberField
-                    id="pierDistance"
-                    label="Pier c/c Distance"
+                    id="pier-distance"
+                    label="Pier C/C Distance"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.pierDistance}
@@ -97,14 +94,14 @@ function GeometricInput({
                 />
             </FormSection>
 
-            {/* Pile Input */}
+            {/* Pile */}
 
             <FormSection
-                title="Pile Input"
-                description="Basic model identification and file settings"
+                title="Pile"
+                description="Define pile dimensions, arrangement, spacing, and material properties"
             >
                 <NumberField
-                    id="pileDiameter"
+                    id="pile-diameter"
                     label="Pile Diameter"
                     min={1}
                     step={"any"}
@@ -115,8 +112,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="pileLength"
-                    label="Length of Pile"
+                    id="pile-length"
+                    label="Pile Length"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.pileLength}
@@ -134,8 +131,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="pileSpacingX"
-                    label="Pile c/c spacing x dir"
+                    id="pile-spacing-x"
+                    label="Pile C/C spacing (X) dir"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.pileSpacingX}
@@ -145,8 +142,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="pileSpacingY"
-                    label="Pile c/c spacing y dir"
+                    id="pile-spacing-y"
+                    label="Pile C/C spacing (Y) dir"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.pileSpacingY}
@@ -157,7 +154,7 @@ function GeometricInput({
 
                 <SelectField
                     id="concrete-grade-pile"
-                    label="Pile Grade Of Concrete"
+                    label="Pile Concrete Grade"
                     value={data.concreteGradePile}
                     options={listOfConcreteGrade}
                     onChange={(value) =>
@@ -166,11 +163,11 @@ function GeometricInput({
                 />
             </FormSection>
 
-            {/* Pilecap Input */}
+            {/* Pilecap */}
 
             <FormSection
-                title="Pilecap Input"
-                description="Basic model identification and file settings"
+                title="Pilecap"
+                description="Configure pilecap orientation, dimensions, depth, and concrete grade"
             >
                 <SelectField
                     id="pilecap-orientation"
@@ -186,7 +183,7 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="pilecapDepth"
+                    id="pilecap-depth"
                     label="Depth of Pilecap from GL"
                     min={1}
                     step={"any"}
@@ -197,8 +194,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="pilecapThickness"
-                    label="Thickness of Pilecap"
+                    id="pilecap-thickness"
+                    label="Pilecap Thickness"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.pilecapThickness}
@@ -211,7 +208,7 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="pilecapOffset"
+                    id="pilecap-offset"
                     label="Pilecap Offset"
                     min={1}
                     step={"any"}
@@ -223,7 +220,7 @@ function GeometricInput({
 
                 <SelectField
                     id="concrete-grade-pilecap"
-                    label="Pilecap Grade Of Concrete"
+                    label="Pilecap Concrete Grade"
                     value={data.concreteGradePilecap}
                     options={listOfConcreteGrade}
                     onChange={(value) =>
@@ -232,14 +229,14 @@ function GeometricInput({
                 />
             </FormSection>
 
-            {/* Pier Input */}
+            {/* Pier */}
 
             <FormSection
-                title="Pier Input"
-                description="Basic model identification and file settings"
+                title="Pier"
+                description="Define pier dimensions and material properties"
             >
                 <NumberField
-                    id="pierHeight"
+                    id="pier-height"
                     label="Pier Height"
                     min={1}
                     step={"any"}
@@ -250,7 +247,7 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="pierDiameter"
+                    id="pier-diameter"
                     label="Pier Diameter"
                     min={1}
                     step={"any"}
@@ -262,7 +259,7 @@ function GeometricInput({
 
                 <SelectField
                     id="concrete-grade-pier"
-                    label="Pier Grade Of Concrete"
+                    label="Pier Concrete Grade"
                     value={data.concreteGradePier}
                     options={listOfConcreteGrade}
                     onChange={(value) =>
@@ -271,15 +268,15 @@ function GeometricInput({
                 />
             </FormSection>
 
-            {/* Piercap Input */}
+            {/* Piercap */}
 
             <FormSection
-                title="Piercap Input"
-                description="Basic model identification and file settings"
+                title="Piercap"
+                description="Configure piercap geometry and bearing arrangement"
             >
                 <NumberField
-                    id="piercapThicknessLarger"
-                    label="Piercap Thickness Larger"
+                    id="piercap-thickness-larger"
+                    label="Piercap Thickness (Larger)"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.piercapThicknessLarger}
@@ -292,8 +289,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="piercapThicknessSmaller"
-                    label="Piercap Thickness Smaller"
+                    id="piercap-thickness-smaller"
+                    label="Piercap Thickness (Smaller)"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.piercapThicknessSmaller}
@@ -306,7 +303,7 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="piercapCG"
+                    id="piercap-cg"
                     label="Piercap CG"
                     min={1}
                     step={"any"}
@@ -317,8 +314,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="piercapWidthLongitudinal"
-                    label="Piercap Width Longitudinal"
+                    id="piercap-width-longitudinal"
+                    label="Piercap Width (Longitudinal)"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.piercapWidthLongitudinal}
@@ -331,8 +328,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="piercapWidthTransverse"
-                    label="Piercap Width Transverse"
+                    id="piercap-width-transverse"
+                    label="Piercap Width (Transverse)"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.piercapWidthTransverse}
@@ -345,8 +342,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="bearingOffsetLongitudinal"
-                    label="Bearing Offset Longitudinal"
+                    id="bearing-offset-longitudinal"
+                    label="Bearing Offset (Longitudinal)"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.bearingOffsetLongitudinal}
@@ -359,8 +356,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="bearingOffsetTransverse"
-                    label="Bearing Offset Transverse"
+                    id="bearing-offset-transverse"
+                    label="Bearing Offset (Transverse)"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.bearingOffsetTransverse}
@@ -373,7 +370,7 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="bearingHeight"
+                    id="bearing-height"
                     label="Bearing Height"
                     min={1}
                     step={"any"}
@@ -384,8 +381,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="bearingccTransverse"
-                    label="Bearing C/C Trans"
+                    id="bearing-cc-transverse"
+                    label="Bearing C/C (Transverse)"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.bearingccTransverse}
@@ -408,14 +405,14 @@ function GeometricInput({
                 />
             </FormSection>
 
-            {/* Superstructure Input */}
+            {/* Superstructure */}
 
             <FormSection
-                title="Superstructure Input"
-                description="Basic model identification and file settings"
+                title="Superstructure"
+                description="Define the elevations of relevant superstructure components"
             >
                 <NumberField
-                    id="seismicArresterHeight"
+                    id="seismic-arrester-height"
                     label="Seismic Arrester Height"
                     min={1}
                     step={"any"}
@@ -429,7 +426,7 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="superstructureCGHeight"
+                    id="superstructure-cg-height"
                     label="Superstructure C.G. Height"
                     min={1}
                     step={"any"}
@@ -443,7 +440,7 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="railHeight"
+                    id="rail-height"
                     label="Rail Height"
                     min={1}
                     step={"any"}
@@ -454,7 +451,7 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="trainCGHeight"
+                    id="train-cg-height"
                     label="Train C.G. Height"
                     min={1}
                     step={"any"}
@@ -465,7 +462,7 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="exposedtrainCGHeight"
+                    id="exposed-train-cg-height"
                     label="Exposed Train C.G. Height"
                     min={1}
                     step={"any"}
@@ -479,15 +476,15 @@ function GeometricInput({
                 />
             </FormSection>
 
-            {/* Geotech Input */}
+            {/* Geotech */}
 
             <FormSection
-                title="Geotech Input"
-                description="Basic model identification and file settings"
+                title="Geotech"
+                description="Specify static and dynamic vertical spring stiffness"
             >
                 <NumberField
-                    id="verticalSpringStatic"
-                    label="Vertical Spring Static"
+                    id="vertical-spring-static"
+                    label="Static Vertical Spring Stiffness"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.verticalSpringStatic}
@@ -500,8 +497,8 @@ function GeometricInput({
                 />
 
                 <NumberField
-                    id="verticalSpringDynamic"
-                    label="Vertical Spring Dynamic"
+                    id="vertical-spring-dynamic"
+                    label="Dynamic Vertical Spring Stiffness"
                     min={1}
                     step={"any"}
                     value={editableGeometricInput.verticalSpringDynamic}

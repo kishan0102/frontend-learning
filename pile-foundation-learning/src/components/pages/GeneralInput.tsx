@@ -35,7 +35,7 @@ function GeneralInput({
     return (
         <main className="page-content">
             <div className="page-heading">
-                <h2>General Input</h2>
+                <h2>General</h2>
 
                 <p>
                     Configure project information, MIDAS connection settings,
